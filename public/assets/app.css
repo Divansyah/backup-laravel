@@ -1,0 +1,241 @@
+/* =========================================================
+   Gaya khusus SILAPOR (melengkapi Bootstrap 5)
+   Silakan ubah warna di :root untuk menyesuaikan tampilan.
+   ========================================================= */
+
+:root {
+    --kampus-biru-tua: #1e3a8a;
+    --kampus-biru: #2563eb;
+    --kampus-kuning: #fbbf24;
+}
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f3f6fb;
+    color: #1f2937;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* ---------- Navbar ---------- */
+.navbar-kampus {
+    background: linear-gradient(120deg, var(--kampus-biru-tua) 0%, var(--kampus-biru) 100%);
+}
+
+.navbar-kampus .navbar-brand,
+.navbar-kampus .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.navbar-kampus .nav-link:hover,
+.navbar-kampus .nav-link.active,
+.navbar-kampus .navbar-brand:hover {
+    color: #ffffff;
+}
+
+.navbar-kampus .nav-link.active {
+    font-weight: 700;
+}
+
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--kampus-kuning);
+    color: var(--kampus-biru-tua);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+/* ---------- Kartu & tombol ---------- */
+.card {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+}
+
+.card-header {
+    background: #ffffff;
+    border-bottom: 1px solid #eef2f7;
+    font-weight: 700;
+    border-radius: 16px 16px 0 0 !important;
+    padding: 0.9rem 1.25rem;
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: var(--kampus-biru);
+    border-color: var(--kampus-biru);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--kampus-biru-tua);
+    border-color: var(--kampus-biru-tua);
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 0.6rem 0.8rem;
+    border-color: #dbe3ee;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #93c5fd;
+    box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.12);
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.85rem 0.9rem;
+}
+
+/* ---------- Hero (beranda) ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    padding: 3rem 2.5rem;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 62%, #3b82f6 100%);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    right: -90px;
+    top: -90px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+.hero .lead {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.badge-soft {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+}
+
+.hero-card {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+    padding: 1.25rem;
+    backdrop-filter: blur(4px);
+}
+
+.step-number {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 50%;
+    background: var(--kampus-kuning);
+    color: var(--kampus-biru-tua);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85rem;
+}
+
+/* ---------- Statistik dashboard ---------- */
+.stat-card .stat-icon {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.stat-card .stat-number {
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: #eff6ff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+/* ---------- Halaman login / register ---------- */
+.auth-wrapper {
+    max-width: 470px;
+    margin: 0 auto;
+}
+
+.auth-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+/* ---------- Foto laporan ---------- */
+.preview-foto {
+    max-height: 420px;
+    max-width: 100%;
+    object-fit: contain;
+    background: #f8fafc;
+}
+
+/* ---------- Footer ---------- */
+.footer-kampus {
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 3rem;
+}
+
+/* ---------- Layar kecil ---------- */
+@media (max-width: 767.98px) {
+    .hero {
+        padding: 2rem 1.5rem;
+    }
+}
