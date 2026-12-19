@@ -8,7 +8,7 @@
     </div>
 
     <div class="row g-4">
-        {{-- ================= DETAIL LAPORAN ================= --}}
+        {{-- Detail laporan --}}
         <div class="col-lg-8">
             <div class="card">
                 <div class="card-body p-4">
@@ -17,13 +17,19 @@
                             <div class="text-muted small mb-1">Laporan #{{ $laporan->id }}</div>
                             <h1 class="h4 fw-bold mb-0">{{ $laporan->judul }}</h1>
                         </div>
-                        <span class="badge rounded-pill text-bg-{{ $laporan->statusWarna() }} fs-6">
-                            {{ $laporan->statusLabel() }}
-                        </span>
+                        <span class="badge rounded-pill text-bg-{{ $laporan->statusWarna() }} fs-6">{{ $laporan->statusLabel() }}</span>
                     </div>
 
                     <div class="mb-4" style="white-space: pre-line;">{{ $laporan->deskripsi }}</div>
 
+                    @php
+                        $info = [
+                            'Kategori' => $laporan->kategori,
+                            'Lokasi' => $laporan->lokasi,
+                            'Tanggal Lapor' => $laporan->created_at->translatedFormat('d F Y, H:i').' WITA',
+                            'Terakhir Diperbarui' => $laporan->updated_at->translatedFormat('d F Y, H:i').' WITA',
+                        ];
+                    @endphp
                     <div class="row g-3">
                         <div class="col-sm-6">
                             <div class="text-muted small">Pelapor</div>
@@ -33,27 +39,15 @@
                             </div>
                             <div class="small text-muted">
                                 {{ $laporan->user->email }}
-                                @if ($laporan->user->nomor_induk)
-                                    &middot; {{ $laporan->user->nomor_induk }}
-                                @endif
+                                @if ($laporan->user->nomor_induk) &middot; {{ $laporan->user->nomor_induk }} @endif
                             </div>
                         </div>
-                        <div class="col-sm-6">
-                            <div class="text-muted small">Kategori</div>
-                            <div class="fw-semibold">{{ $laporan->kategori }}</div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="text-muted small">Lokasi</div>
-                            <div class="fw-semibold">{{ $laporan->lokasi }}</div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="text-muted small">Tanggal Lapor</div>
-                            <div class="fw-semibold">{{ $laporan->created_at->translatedFormat('d F Y, H:i') }} WIB</div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="text-muted small">Terakhir Diperbarui</div>
-                            <div class="fw-semibold">{{ $laporan->updated_at->translatedFormat('d F Y, H:i') }} WIB</div>
-                        </div>
+                        @foreach ($info as $label => $nilai)
+                            <div class="col-sm-6">
+                                <div class="text-muted small">{{ $label }}</div>
+                                <div class="fw-semibold">{{ $nilai }}</div>
+                            </div>
+                        @endforeach
                     </div>
 
                     @if ($laporan->foto)
@@ -68,7 +62,7 @@
             </div>
         </div>
 
-        {{-- ================= FORM STATUS & TANGGAPAN ================= --}}
+        {{-- Form status & tanggapan --}}
         <div class="col-lg-4">
             <div class="card">
                 <div class="card-header">Perbarui Status Laporan</div>
@@ -81,28 +75,17 @@
                             <label for="status" class="form-label fw-semibold">Status</label>
                             <select id="status" name="status" class="form-select @error('status') is-invalid @enderror" required>
                                 @foreach (config('laporan.status') as $nilai => $label)
-                                    <option value="{{ $nilai }}" {{ old('status', $laporan->status) === $nilai ? 'selected' : '' }}>
-                                        {{ $label }}
-                                    </option>
+                                    <option value="{{ $nilai }}" {{ old('status', $laporan->status) === $nilai ? 'selected' : '' }}>{{ $label }}</option>
                                 @endforeach
                             </select>
-                            @error('status')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="mb-3">
-                            <label for="tanggapan" class="form-label fw-semibold">
-                                Tanggapan untuk Pelapor <span class="text-muted fw-normal">(opsional)</span>
-                            </label>
-                            <textarea id="tanggapan"
-                                      name="tanggapan"
-                                      rows="6"
-                                      class="form-control @error('tanggapan') is-invalid @enderror"
+                            <label for="tanggapan" class="form-label fw-semibold">Tanggapan untuk Pelapor <span class="text-muted fw-normal">(opsional)</span></label>
+                            <textarea id="tanggapan" name="tanggapan" rows="6" class="form-control @error('tanggapan') is-invalid @enderror"
                                       placeholder="Contoh: Tim teknisi sudah dijadwalkan untuk pengecekan besok pagi.">{{ old('tanggapan', $laporan->tanggapan) }}</textarea>
-                            @error('tanggapan')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            @error('tanggapan') <div class="invalid-feedback">{{ $message }}</div> @enderror
                             <div class="form-text">Tanggapan ini akan terlihat oleh pelapor.</div>
                         </div>
 

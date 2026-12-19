@@ -65,7 +65,8 @@ return [
     |
     */
 
-    'timezone' => 'Asia/Jakarta',
+    // Zona waktu Makassar, Sulawesi Selatan (WITA / UTC+8)
+    'timezone' => 'Asia/Makassar',
 
     /*
     |--------------------------------------------------------------------------

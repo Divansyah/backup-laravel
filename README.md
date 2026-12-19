@@ -21,6 +21,7 @@ Tidak ada proses perbaikan online, transaksi, maupun fitur berbasis kecerdasan b
 - Melihat daftar dan detail laporan sendiri.
 - Mengecek status laporan: **Menunggu**, **Diproses**, **Selesai**, atau **Ditolak**.
 - Membaca tanggapan dari Admin Kampus.
+- Mendapat **notifikasi** (ikon lonceng di navbar) saat status atau tanggapan laporannya diperbarui oleh Admin Kampus.
 - Mengedit atau menghapus laporan sendiri **selama statusnya masih Menunggu**.
 
 ### Admin Kampus (pihak kampus)
@@ -28,7 +29,15 @@ Tidak ada proses perbaikan online, transaksi, maupun fitur berbasis kecerdasan b
 - Melihat semua laporan, mencari (judul/lokasi/nama pelapor), dan memfilter berdasarkan status.
 - Melihat detail laporan beserta data pelapor dan foto.
 - Mengubah status laporan dan menulis tanggapan untuk pelapor.
+- Mendapat **notifikasi** (ikon lonceng di navbar) setiap ada laporan baru dari pelapor.
 - Melihat daftar pengguna kampus beserta jumlah laporannya.
+
+### Notifikasi
+- Notifikasi muncul di dalam aplikasi saja (tanpa email, WhatsApp, atau notifikasi browser).
+- Ikon lonceng di navbar menampilkan jumlah notifikasi yang belum dibaca.
+- Klik notifikasi untuk membuka laporan terkait dan menandainya sudah dibaca.
+- Tombol **Tandai semua dibaca** menandai seluruh notifikasi sebagai sudah dibaca.
+- Notifikasi lama (sebelum fitur ini ada) tidak dibuat otomatis; notifikasi muncul saat ada aksi baru.
 
 ---
 
@@ -36,9 +45,10 @@ Tidak ada proses perbaikan online, transaksi, maupun fitur berbasis kecerdasan b
 
 - **Laravel 13** (PHP 8.3+)
 - **SQLite** (database bawaan, tidak perlu instalasi MySQL)
+- **Laravel Sanctum** (autentikasi API dengan token)
 - **Blade** (template HTML)
 - **Bootstrap 5** (file CSS & JS sudah disimpan di `public/assets/bootstrap`, jadi tidak butuh internet saat dijalankan)
-- Tanpa build tool (tidak perlu `npm run build`)
+- Tanpa build tool: tidak perlu Node.js, npm, Vite, atau Tailwind
 
 ---
 
@@ -101,10 +111,12 @@ Database juga sudah berisi 5 contoh laporan dengan berbagai status.
 ## Alur Pemakaian
 
 1. **Pelapor** mendaftar atau login, lalu membuat laporan kerusakan.
-2. Laporan baru otomatis berstatus **Menunggu**.
-3. **Admin Kampus** membuka menu *Semua Laporan*, memilih laporan, lalu mengubah status (misalnya menjadi **Diproses**) dan menulis tanggapan.
-4. **Pelapor** membuka *Laporan Saya* untuk melihat status terbaru dan tanggapan dari admin.
+2. Laporan baru otomatis berstatus **Menunggu**, dan **Admin Kampus** langsung mendapat notifikasi lonceng di navbar.
+3. **Admin Kampus** membuka menu *Semua Laporan* (atau klik notifikasinya), memilih laporan, lalu mengubah status (misalnya menjadi **Diproses**) dan menulis tanggapan.
+4. **Pelapor** mendapat notifikasi lonceng bahwa status/tanggapan laporannya diperbarui, lalu bisa membuka *Laporan Saya* untuk melihat status terbaru dan tanggapan dari admin.
 5. Jika perbaikan selesai, admin mengubah status menjadi **Selesai**. Jika tidak dapat ditindaklanjuti, admin mengubahnya menjadi **Ditolak** dan menjelaskan alasannya di tanggapan.
+
+Setelah login, admin langsung diarahkan ke *Semua Laporan* dan pelapor langsung diarahkan ke *Laporan Saya*.
 
 ---
 
@@ -119,7 +131,83 @@ Database juga sudah berisi 5 contoh laporan dengan berbagai status.
 | `/admin/laporan` | Semua Laporan (halaman utama admin) | Admin kampus |
 | `/admin/pengguna` | Daftar pengguna kampus | Admin kampus |
 
-Alamat `/dashboard` tetap ada, tetapi hanya bertugas mengarahkan pengguna ke halaman utama sesuai perannya (admin ke *Semua Laporan*, pelapor ke *Laporan Saya*).
+---
+
+## API (Laravel Sanctum)
+
+Selain tampilan web, SILAPOR menyediakan API JSON di bawah alamat `/api`. Autentikasi memakai **token** (Bearer Token), bukan session/CSRF, sehingga cocok untuk aplikasi mobile, Postman, atau integrasi lain.
+
+### Daftar Endpoint
+
+| Method | Alamat | Fungsi | Perlu token? |
+|---|---|---|---|
+| POST | `/api/register` | Daftar akun baru (mahasiswa/staff/karyawan) → dapat token | Tidak |
+| POST | `/api/login` | Login → dapat token | Tidak |
+| GET | `/api/user` | Data pengguna yang sedang login | Ya |
+| POST | `/api/logout` | Hapus token yang sedang dipakai | Ya |
+| GET | `/api/laporan` | Daftar laporan milik sendiri (10 per halaman) | Ya |
+| POST | `/api/laporan` | Buat laporan baru (bisa `multipart/form-data` untuk foto) | Ya |
+| GET | `/api/laporan/{id}` | Detail laporan sendiri | Ya |
+| PUT/PATCH | `/api/laporan/{id}` | Ubah laporan (hanya jika status masih `menunggu`) | Ya |
+| DELETE | `/api/laporan/{id}` | Hapus laporan (hanya jika status masih `menunggu`) | Ya |
+| GET | `/api/notifikasi` | Daftar notifikasi + jumlah belum dibaca | Ya |
+| POST | `/api/notifikasi/{id}/baca` | Tandai satu notifikasi sudah dibaca | Ya |
+| POST | `/api/notifikasi/baca-semua` | Tandai semua notifikasi sudah dibaca | Ya |
+| GET | `/api/admin/laporan` | Semua laporan; bisa `?status=menunggu` & `?cari=Budi` | Ya + admin |
+| GET | `/api/admin/laporan/{id}` | Detail laporan + data pelapor | Ya + admin |
+| PATCH | `/api/admin/laporan/{id}` | Ubah status & tanggapan (sekaligus membuat notifikasi pelapor) | Ya + admin |
+| GET | `/api/admin/pengguna` | Daftar pengguna + jumlah laporannya | Ya + admin |
+
+### Cara Memakai API
+
+1. Jalankan aplikasi: `php artisan serve` (alamat dasar `http://localhost:8000`).
+2. Login untuk mendapatkan token:
+
+```bash
+curl -X POST http://localhost:8000/api/login \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -d "{\"email\":\"mahasiswa@kampus.test\",\"password\":\"password\"}"
+```
+
+Contoh respons:
+
+```json
+{
+  "message": "Login berhasil.",
+  "token": "1|xxxxxxxxxxxxxxxx",
+  "user": { "id": 2, "name": "Budi Santoso", "email": "mahasiswa@kampus.test", "role": "mahasiswa", "role_label": "Mahasiswa", "nomor_induk": "22100123" }
+}
+```
+
+3. Kirim token di setiap request berikutnya lewat header `Authorization: Bearer <token>`:
+
+```bash
+curl http://localhost:8000/api/laporan \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer 1|xxxxxxxxxxxxxxxx"
+```
+
+4. Untuk upload foto laporan, pakai `multipart/form-data`:
+
+```bash
+curl -X POST http://localhost:8000/api/laporan \
+  -H "Accept: application/json" \
+  -H "Authorization: Bearer 1|xxxxxxxxxxxxxxxx" \
+  -F "judul=Lampu lorong mati" \
+  -F "kategori=Listrik" \
+  -F "lokasi=Gedung A, Lantai 1" \
+  -F "deskripsi=Lampu tidak menyala sejak kemarin." \
+  -F "foto=@C:\foto\lampu.jpg"
+```
+
+5. Logout dengan `POST /api/logout` agar token langsung tidak berlaku.
+
+Catatan:
+- Di Postman: pilih tab **Authorization → Bearer Token**, lalu tempel token hasil login.
+- Semua error di `/api/...` berbentuk JSON: `401` (belum login/token salah), `403` (bukan pemilik/bukan admin), `404` (data tidak ada), `422` (validasi gagal, rinciannya di `errors`).
+- Web dan API memakai database yang sama; laporan yang dibuat lewat API langsung muncul di web, begitu juga sebaliknya.
+- Daftar alamat API ada di `routes/api.php`; kode controller-nya ada di folder `app/Http/Controllers/Api/`.
 
 ---
 
@@ -129,27 +217,40 @@ Alamat `/dashboard` tetap ada, tetapi hanya bertugas mengarahkan pengguna ke hal
 app/
 ├── Http/
 │   ├── Controllers/
-│   │   ├── AuthController.php          # login, daftar, logout
-│   │   ├── LaporanController.php       # halaman & CRUD laporan pelapor
-│   │   └── AdminController.php         # kelola semua laporan & pengguna
-│   └── Middleware/
-│       └── EnsureUserIsAdmin.php       # membatasi halaman admin
+│   │   ├── AuthController.php          # login, daftar, logout (web)
+│   │   ├── LaporanController.php       # halaman & CRUD laporan pelapor (web)
+│   │   ├── AdminController.php         # kelola semua laporan & pengguna (web)
+│   │   ├── NotifikasiController.php    # buka & tandai notifikasi (web)
+│   │   └── Api/                        # controller API (semua membalas JSON)
+│   │       ├── AuthController.php      # register, login, logout, profil
+│   │       ├── LaporanController.php   # CRUD laporan pelapor
+│   │       ├── NotifikasiController.php# daftar & tandai notifikasi
+│   │       └── AdminController.php     # laporan semua, ubah status, pengguna
+│   ├── Middleware/
+│   │   └── EnsureUserIsAdmin.php       # membatasi halaman admin
+│   └── Requests/                       # aturan validasi form (dipakai web & API)
+│       ├── LoginRequest.php            # email & password saat login
+│       ├── RegisterRequest.php         # pendaftaran akun
+│       ├── LaporanRequest.php          # isian laporan kerusakan
+│       └── UpdateStatusRequest.php     # status & tanggapan admin
 └── Models/
-    ├── User.php                        # model pengguna
-    └── Laporan.php                     # model laporan
+    ├── User.php                        # pengguna + dataApi()
+    ├── Laporan.php                     # laporan + filter & dataApi()
+    └── Notifikasi.php                  # notifikasi + pembuat pesan otomatis
 
 config/
 └── laporan.php                         # daftar peran, kategori, status, warna badge
 
 database/
-├── migrations/                         # struktur tabel database
+├── migrations/                         # tabel users, laporan & notifikasi
 └── seeders/DatabaseSeeder.php          # akun demo & contoh laporan
 
 resources/views/
 ├── layouts/app.blade.php               # navbar, pesan, footer (kerangka utama)
+├── layouts/notifikasi.blade.php        # lonceng notifikasi di navbar
 ├── home.blade.php                      # halaman beranda
 ├── auth/                               # login & register
-├── laporan/                            # halaman pelapor
+├── laporan/                            # index, form (buat/edit), show
 ├── admin/                              # halaman admin
 └── errors/                             # halaman 403 & 404
 
@@ -158,8 +259,21 @@ public/assets/
 └── bootstrap/                          # Bootstrap 5 lokal
 
 routes/
-└── web.php                             # daftar alamat halaman (URL)
+├── web.php                             # daftar alamat halaman (URL)
+└── api.php                             # daftar alamat API (/api/...)
 ```
+
+Database hanya punya **3 tabel utama**:
+- `users` — akun pengguna (nama, email, password, peran, nomor induk).
+- `laporan` — laporan kerusakan (pelapor, judul, kategori, lokasi, deskripsi, foto, status, tanggapan).
+- `notifikasi` — pemberitahuan untuk pengguna (penerima, laporan terkait, pesan, status sudah/belum dibaca).
+
+Jika laporan dihapus, notifikasi yang terkait ikut terhapus otomatis.
+
+Ada satu tabel pendukung dari Laravel Sanctum:
+- `personal_access_tokens` — menyimpan token API yang dibuat saat login/daftar lewat API.
+
+Sesi login web dan cache disimpan sebagai file biasa di `storage/framework`, jadi tidak perlu tabel tambahan.
 
 ---
 
@@ -191,19 +305,36 @@ Ubah `APP_NAME` di file `.env` (dan `.env.example`), misalnya:
 APP_NAME="SILAPOR Kampus"
 ```
 
+### Mengubah zona waktu
+Zona waktu aplikasi diatur di `config/app.php` pada bagian `timezone`. Saat ini memakai `Asia/Makassar` (WITA, Makassar – Sulawesi Selatan).
+
 ### Mengubah tampilan
 - Kerangka halaman (navbar & footer): `resources/views/layouts/app.blade.php`
 - Warna dan gaya: `public/assets/app.css`
 - Teks halaman beranda: `resources/views/home.blade.php`
+- Isian form laporan (buat & edit): `resources/views/laporan/form.blade.php`
 
 ### Mengubah alur / aturan
-- URL halaman: `routes/web.php`
-- Proses simpan/edit/hapus laporan: `app/Http/Controllers/LaporanController.php`
-- Proses ubah status & tanggapan admin: `app/Http/Controllers/AdminController.php`
-- Aturan wajib isi form: method `validasiLaporan()` di `LaporanController.php`
+- URL halaman web: `routes/web.php`; URL API: `routes/api.php`
+- Proses simpan/edit/hapus laporan: `LaporanController.php` (web) dan `Api/LaporanController.php` (API)
+- Proses ubah status & tanggapan admin: `AdminController.php` (web) dan `Api/AdminController.php` (API)
+- Aturan wajib isi form: folder `app/Http/Requests/` — `LaporanRequest.php` (laporan), `RegisterRequest.php` (pendaftaran), `LoginRequest.php` (login), `UpdateStatusRequest.php` (status & tanggapan admin). Karena dipakai web dan API sekaligus, cukup ubah satu file.
+- Daftar peran, kategori, status, dan warna badge: `config/laporan.php`.
+
+### Mengubah pesan notifikasi
+Semua pembuatan notifikasi ada di `app/Models/Notifikasi.php`:
+- `laporanBaru()` — pesan untuk admin saat ada laporan baru.
+- `statusDiubah()` — pesan untuk pelapor saat status atau tanggapan diubah admin.
+- Tampilan lonceng notifikasi: `resources/views/layouts/notifikasi.blade.php`.
 
 ### Menambah akun admin baru
-Daftar akun demo ada di `database/seeders/DatabaseSeeder.php`. Tambahkan `User::updateOrCreate(...)` dengan `'role' => 'admin'`, lalu jalankan:
+Daftar akun demo ada di `database/seeders/DatabaseSeeder.php` pada array `$akunDemo` dengan format `'kunci' => [nama, email, role, nomor_induk]`. Tambahkan satu baris dengan role `admin`, misalnya:
+
+```php
+'admin2' => ['Admin Kedua', 'admin2@kampus.test', 'admin', 'ADM002'],
+```
+
+lalu jalankan:
 
 ```bash
 php artisan db:seed
@@ -213,7 +344,7 @@ php artisan db:seed
 
 ## Testing
 
-Project ini masih menyertakan test contoh bawaan Laravel untuk memastikan halaman beranda bisa dibuka. Jalankan dengan:
+Ada 29 test: 3 test alur utama (beranda, tamu diarahkan ke login, pengarahan setelah login), 11 test notifikasi (laporan baru, perubahan status/tanggapan, buka notifikasi, tandai semua dibaca, hak akses), dan 15 test API (login token, CRUD laporan, notifikasi, endpoint admin, hak akses). Jalankan dengan:
 
 ```bash
 php artisan test
@@ -227,4 +358,8 @@ php artisan test
 - **Upload foto gagal?** Ukuran maksimal 2 MB. Batas upload PHP (di `php.ini`) juga harus mencukupi (`upload_max_filesize` dan `post_max_size`).
 - **Ingin mengulang data dari awal?** Jalankan `php artisan migrate:fresh --seed`.
 - **Halaman 403 saat membuka menu admin?** Pastikan login memakai akun dengan role `admin`, misalnya `admin@kampus.test`.
-- File `resources/css/app.css`, `resources/js/app.js`, dan konfigurasi Vite/Tailwind bawaan Laravel tidak dipakai; tampilan sepenuhnya memakai Bootstrap lokal di `public/assets`.
+- **Notifikasi tidak muncul untuk data lama?** Notifikasi hanya dibuat saat ada aksi baru: pelapor mengirim laporan baru (admin dikabari) atau admin mengubah status/tanggapan (pelapor dikabari). Jika admin menyimpan tanpa mengubah apa pun, notifikasi tidak dibuat.
+- **Setelah memperbarui kode, muncul error tabel `notifikasi` tidak ditemukan?** Jalankan `php artisan migrate` (aman, tidak menghapus data yang sudah ada).
+- **API membalas `401 Unauthenticated`?** Pastikan sudah login lewat `POST /api/login` dan mengirim header `Authorization: Bearer <token>` di setiap request.
+- **Tabel `personal_access_tokens` belum ada setelah memasang API?** Jalankan `php artisan migrate`.
+- **Tidak perlu `npm install` atau `npm run build`.** Semua tampilan memakai file Bootstrap lokal di `public/assets`.

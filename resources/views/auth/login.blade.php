@@ -17,40 +17,23 @@
 
                     <div class="mb-3">
                         <label for="email" class="form-label fw-semibold">Email</label>
-                        <input type="email"
-                               id="email"
-                               name="email"
-                               value="{{ old('email') }}"
+                        <input type="email" id="email" name="email" value="{{ old('email') }}"
                                class="form-control @error('email') is-invalid @enderror"
-                               placeholder="nama@kampus.test"
-                               autocomplete="email"
-                               autofocus
-                               required>
-                        @error('email')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                               placeholder="nama@kampus.test" autocomplete="email" autofocus required>
+                        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
 
                     <div class="mb-3">
                         <label for="password" class="form-label fw-semibold">Password</label>
-                        <input type="password"
-                               id="password"
-                               name="password"
+                        <input type="password" id="password" name="password"
                                class="form-control @error('password') is-invalid @enderror"
-                               placeholder="Masukkan password"
-                               autocomplete="current-password"
-                               required>
-                        @error('password')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                               placeholder="Masukkan password" autocomplete="current-password" required>
+                        @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
 
-                    <div class="d-flex justify-content-between align-items-center mb-4">
-                        <div class="form-check">
-                            <input type="checkbox" class="form-check-input" id="remember" name="remember" value="1"
-                                   {{ old('remember') ? 'checked' : '' }}>
-                            <label class="form-check-label small" for="remember">Ingat saya</label>
-                        </div>
+                    <div class="form-check mb-4">
+                        <input type="checkbox" class="form-check-input" id="remember" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
+                        <label class="form-check-label small" for="remember">Ingat saya</label>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 py-2">Masuk</button>

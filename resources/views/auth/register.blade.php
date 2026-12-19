@@ -17,33 +17,18 @@
 
                     <div class="mb-3">
                         <label for="name" class="form-label fw-semibold">Nama Lengkap</label>
-                        <input type="text"
-                               id="name"
-                               name="name"
-                               value="{{ old('name') }}"
+                        <input type="text" id="name" name="name" value="{{ old('name') }}"
                                class="form-control @error('name') is-invalid @enderror"
-                               placeholder="Contoh: Budi Santoso"
-                               autocomplete="name"
-                               autofocus
-                               required>
-                        @error('name')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                               placeholder="Contoh: Budi Santoso" autocomplete="name" autofocus required>
+                        @error('name') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
 
                     <div class="mb-3">
                         <label for="email" class="form-label fw-semibold">Email</label>
-                        <input type="email"
-                               id="email"
-                               name="email"
-                               value="{{ old('email') }}"
+                        <input type="email" id="email" name="email" value="{{ old('email') }}"
                                class="form-control @error('email') is-invalid @enderror"
-                               placeholder="nama@kampus.test"
-                               autocomplete="email"
-                               required>
-                        @error('email')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                               placeholder="nama@kampus.test" autocomplete="email" required>
+                        @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
 
                     <div class="row g-3 mb-3">
@@ -56,50 +41,30 @@
                                     </option>
                                 @endforeach
                             </select>
-                            @error('role')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            @error('role') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 
                         <div class="col-md-6">
-                            <label for="nomor_induk" class="form-label fw-semibold">
-                                Nomor Induk <span class="text-muted fw-normal">(opsional)</span>
-                            </label>
-                            <input type="text"
-                                   id="nomor_induk"
-                                   name="nomor_induk"
-                                   value="{{ old('nomor_induk') }}"
+                            <label for="nomor_induk" class="form-label fw-semibold">Nomor Induk <span class="text-muted fw-normal">(opsional)</span></label>
+                            <input type="text" id="nomor_induk" name="nomor_induk" value="{{ old('nomor_induk') }}"
                                    class="form-control @error('nomor_induk') is-invalid @enderror"
                                    placeholder="NIM / NIP / No. Karyawan">
-                            @error('nomor_induk')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
+                            @error('nomor_induk') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                     </div>
 
                     <div class="mb-3">
                         <label for="password" class="form-label fw-semibold">Password</label>
-                        <input type="password"
-                               id="password"
-                               name="password"
+                        <input type="password" id="password" name="password"
                                class="form-control @error('password') is-invalid @enderror"
-                               placeholder="Minimal 8 karakter"
-                               autocomplete="new-password"
-                               required>
-                        @error('password')
-                            <div class="invalid-feedback">{{ $message }}</div>
-                        @enderror
+                               placeholder="Minimal 8 karakter" autocomplete="new-password" required>
+                        @error('password') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
 
                     <div class="mb-4">
                         <label for="password_confirmation" class="form-label fw-semibold">Ulangi Password</label>
-                        <input type="password"
-                               id="password_confirmation"
-                               name="password_confirmation"
-                               class="form-control"
-                               placeholder="Ketik ulang password"
-                               autocomplete="new-password"
-                               required>
+                        <input type="password" id="password_confirmation" name="password_confirmation"
+                               class="form-control" placeholder="Ketik ulang password" autocomplete="new-password" required>
                     </div>
 
                     <button type="submit" class="btn btn-primary w-100 py-2">Daftar</button>

@@ -2,23 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\UpdateStatusRequest;
 use App\Models\Laporan;
+use App\Models\Notifikasi;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
-/**
- * Semua halaman untuk Admin Kampus ada di controller ini:
- * - daftar semua laporan (sekaligus halaman utama admin)
- * - detail laporan & ubah status/tanggapan
- * - daftar pengguna
- */
 class AdminController extends Controller
 {
-    /**
-     * Halaman utama admin: statistik + daftar semua laporan.
-     * Bisa difilter berdasarkan status dan dicari.
-     */
+    // Halaman utama admin: ringkasan + semua laporan (bisa difilter & dicari)
     public function laporan(Request $request)
     {
         $ringkasan = [
@@ -30,35 +22,15 @@ class AdminController extends Controller
             'pengguna' => User::where('role', '!=', 'admin')->count(),
         ];
 
-        $query = Laporan::with('user')->latest();
-
-        // Filter berdasarkan status (kalau dipilih)
-        $status = $request->input('status');
-        if ($status && array_key_exists($status, config('laporan.status'))) {
-            $query->where('status', $status);
-        }
-
-        // Pencarian berdasarkan judul, lokasi, atau nama pelapor
-        if ($request->filled('cari')) {
-            $kataKunci = $request->input('cari');
-
-            $query->where(function ($subQuery) use ($kataKunci) {
-                $subQuery->where('judul', 'like', '%'.$kataKunci.'%')
-                    ->orWhere('lokasi', 'like', '%'.$kataKunci.'%')
-                    ->orWhereHas('user', function ($userQuery) use ($kataKunci) {
-                        $userQuery->where('name', 'like', '%'.$kataKunci.'%');
-                    });
-            });
-        }
-
-        $laporan = $query->paginate(10)->withQueryString();
+        $laporan = Laporan::with('user')->latest()
+            ->saring($request)
+            ->paginate(10)
+            ->withQueryString();
 
         return view('admin.laporan.index', compact('laporan', 'ringkasan'));
     }
 
-    /**
-     * Detail laporan + form ubah status & tanggapan.
-     */
+    // Detail laporan + form ubah status & tanggapan
     public function detailLaporan(Laporan $laporan)
     {
         $laporan->load('user');
@@ -66,26 +38,17 @@ class AdminController extends Controller
         return view('admin.laporan.show', compact('laporan'));
     }
 
-    /**
-     * Simpan status dan tanggapan dari admin.
-     */
-    public function updateStatus(Request $request, Laporan $laporan)
+    // Simpan status & tanggapan, lalu kabari pelapor lewat notifikasi
+    public function updateStatus(UpdateStatusRequest $request, Laporan $laporan)
     {
-        $data = $request->validate([
-            'status' => ['required', Rule::in(array_keys(config('laporan.status')))],
-            'tanggapan' => ['nullable', 'string', 'max:1000'],
-        ]);
+        $laporan->update($request->validated());
+        Notifikasi::statusDiubah($laporan, $request->user());
 
-        $laporan->update($data);
-
-        return redirect()
-            ->route('admin.laporan.show', $laporan)
+        return redirect()->route('admin.laporan.show', $laporan)
             ->with('sukses', 'Status dan tanggapan laporan berhasil disimpan.');
     }
 
-    /**
-     * Daftar semua pengguna kampus beserta jumlah laporannya.
-     */
+    // Daftar semua pengguna kampus beserta jumlah laporannya
     public function pengguna()
     {
         $pengguna = User::withCount('laporan')->latest()->paginate(10);

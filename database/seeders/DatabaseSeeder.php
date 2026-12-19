@@ -4,73 +4,36 @@ namespace Database\Seeders;
 
 use App\Models\Laporan;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Isi database dengan akun demo dan beberapa contoh laporan.
-     *
-     * Jalankan dengan: php artisan db:seed
-     */
+    // Isi database dengan akun demo dan beberapa contoh laporan.
+    // Jalankan dengan: php artisan db:seed
     public function run(): void
     {
-        // =========================================================
-        // 1. Akun demo
-        // =========================================================
-        // Password semua akun demo: "password"
-        // (otomatis di-hash oleh cast 'hashed' di model User)
+        // 1. Akun demo (password semua akun: "password")
+        // Format: 'kunci' => [nama, email, role, nomor_induk]
+        $akunDemo = [
+            'admin' => ['Admin Kampus', 'admin@kampus.test', 'admin', 'ADM001'],
+            'mahasiswa' => ['Budi Santoso', 'mahasiswa@kampus.test', 'mahasiswa', '22100123'],
+            'staff' => ['Siti Aminah', 'staff@kampus.test', 'staff', 'STF001'],
+            'karyawan' => ['Andi Pratama', 'karyawan@kampus.test', 'karyawan', 'KRY001'],
+        ];
 
-        $admin = User::updateOrCreate(
-            ['email' => 'admin@kampus.test'],
-            [
-                'name' => 'Admin Kampus',
-                'password' => 'password',
-                'role' => 'admin',
-                'nomor_induk' => 'ADM001',
-            ]
-        );
+        $users = [];
 
-        $mahasiswa = User::updateOrCreate(
-            ['email' => 'mahasiswa@kampus.test'],
-            [
-                'name' => 'Budi Santoso',
-                'password' => 'password',
-                'role' => 'mahasiswa',
-                'nomor_induk' => '22100123',
-            ]
-        );
+        foreach ($akunDemo as $kunci => [$name, $email, $role, $nomorInduk]) {
+            $users[$kunci] = User::updateOrCreate(
+                ['email' => $email],
+                ['name' => $name, 'password' => 'password', 'role' => $role, 'nomor_induk' => $nomorInduk]
+            );
+        }
 
-        $staff = User::updateOrCreate(
-            ['email' => 'staff@kampus.test'],
-            [
-                'name' => 'Siti Aminah',
-                'password' => 'password',
-                'role' => 'staff',
-                'nomor_induk' => 'STF001',
-            ]
-        );
-
-        $karyawan = User::updateOrCreate(
-            ['email' => 'karyawan@kampus.test'],
-            [
-                'name' => 'Andi Pratama',
-                'password' => 'password',
-                'role' => 'karyawan',
-                'nomor_induk' => 'KRY001',
-            ]
-        );
-
-        // =========================================================
         // 2. Contoh laporan dengan berbagai status
-        // =========================================================
-
         $contohLaporan = [
             [
-                'user_id' => $mahasiswa->id,
+                'user_id' => $users['mahasiswa']->id,
                 'judul' => 'Lampu ruang kelas A201 mati',
                 'kategori' => 'Listrik',
                 'lokasi' => 'Gedung A, Lantai 2, Ruang A201',
@@ -79,7 +42,7 @@ class DatabaseSeeder extends Seeder
                 'tanggapan' => null,
             ],
             [
-                'user_id' => $staff->id,
+                'user_id' => $users['staff']->id,
                 'judul' => 'AC ruang dosen tidak dingin',
                 'kategori' => 'Fasilitas Gedung',
                 'lokasi' => 'Gedung B, Lantai 1, Ruang Dosen',
@@ -88,7 +51,7 @@ class DatabaseSeeder extends Seeder
                 'tanggapan' => 'Terima kasih atas laporannya. Tim teknisi sudah dijadwalkan untuk pengecekan pada hari kerja berikutnya.',
             ],
             [
-                'user_id' => $karyawan->id,
+                'user_id' => $users['karyawan']->id,
                 'judul' => 'Keran toilet barat bocor',
                 'kategori' => 'Air & Sanitasi',
                 'lokasi' => 'Gedung C, Lantai 1, Toilet Barat',
@@ -97,7 +60,7 @@ class DatabaseSeeder extends Seeder
                 'tanggapan' => 'Keran sudah diganti oleh petugas. Terima kasih sudah melapor.',
             ],
             [
-                'user_id' => $mahasiswa->id,
+                'user_id' => $users['mahasiswa']->id,
                 'judul' => 'Lampu lorong Gedung C mati',
                 'kategori' => 'Listrik',
                 'lokasi' => 'Gedung C, Lantai 3, Lorong',
@@ -106,7 +69,7 @@ class DatabaseSeeder extends Seeder
                 'tanggapan' => 'Setelah dicek petugas, lampu dalam kondisi baik dan hanya menggunakan sensor gerak. Laporan ditutup.',
             ],
             [
-                'user_id' => $staff->id,
+                'user_id' => $users['staff']->id,
                 'judul' => 'Stop kontak laboratorium komputer longgar',
                 'kategori' => 'Listrik',
                 'lokasi' => 'Gedung D, Lantai 2, Laboratorium Komputer 2',
@@ -118,10 +81,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ($contohLaporan as $data) {
             Laporan::updateOrCreate(
-                [
-                    'user_id' => $data['user_id'],
-                    'judul' => $data['judul'],
-                ],
+                ['user_id' => $data['user_id'], 'judul' => $data['judul']],
                 $data
             );
         }

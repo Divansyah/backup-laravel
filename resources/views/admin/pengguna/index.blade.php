@@ -34,9 +34,7 @@
                                     <td class="fw-semibold">{{ $user->name }}</td>
                                     <td class="small">{{ $user->email }}</td>
                                     <td>
-                                        <span class="badge rounded-pill text-bg-{{ $user->roleWarna() }}">
-                                            {{ $user->roleLabel() }}
-                                        </span>
+                                        <span class="badge rounded-pill text-bg-{{ $user->roleWarna() }}">{{ $user->roleLabel() }}</span>
                                     </td>
                                     <td class="small">{{ $user->nomor_induk ?? '-' }}</td>
                                     <td>
@@ -46,9 +44,7 @@
                                             <span class="fw-semibold">{{ $user->laporan_count }}</span>
                                         @endif
                                     </td>
-                                    <td class="text-muted small text-nowrap">
-                                        {{ $user->created_at->translatedFormat('d M Y') }}
-                                    </td>
+                                    <td class="text-muted small text-nowrap">{{ $user->created_at->translatedFormat('d M Y') }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
@@ -56,11 +52,8 @@
                 </div>
             @endif
         </div>
-
         @if ($pengguna->hasPages())
-            <div class="card-footer bg-white border-0 pt-0">
-                {{ $pengguna->links() }}
-            </div>
+            <div class="card-footer bg-white border-0 pt-0">{{ $pengguna->links() }}</div>
         @endif
     </div>
 @endsection

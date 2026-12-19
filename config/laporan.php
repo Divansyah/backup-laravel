@@ -1,14 +1,6 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Pengaturan Sistem Pelaporan
-|--------------------------------------------------------------------------
-|
-| Semua daftar yang sering diubah dikumpulkan di file ini supaya mudah
-| ditemukan. Contoh: menambah kategori kerusakan atau mengubah nama status.
-|
-*/
+// Semua daftar yang sering diubah dikumpulkan di file ini (peran, kategori, status, warna).
 
 return [
 
@@ -20,9 +12,16 @@ return [
         'admin' => 'Admin Kampus',
     ],
 
-    // Peran yang boleh mendaftar sendiri lewat halaman register
-    // (admin hanya dibuat lewat seeder / database)
+    // Peran yang boleh mendaftar sendiri (admin hanya dibuat lewat seeder / database)
     'role_pendaftaran' => ['mahasiswa', 'staff', 'karyawan'],
+
+    // Warna badge Bootstrap untuk setiap peran
+    'warna_role' => [
+        'admin' => 'dark',
+        'mahasiswa' => 'primary',
+        'staff' => 'info',
+        'karyawan' => 'success',
+    ],
 
     // Kategori kerusakan yang bisa dipilih saat membuat laporan
     'kategori' => [

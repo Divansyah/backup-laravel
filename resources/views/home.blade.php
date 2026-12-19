@@ -3,7 +3,20 @@
 @section('judul', 'Beranda')
 
 @section('konten')
-    {{-- ================= HERO ================= --}}
+    @php
+        $langkah = [
+            ['Kirim laporan', 'Isi judul, kategori, lokasi, deskripsi, dan foto bila ada.'],
+            ['Admin menindaklanjuti', 'Pihak kampus mengecek laporan lalu mengubah statusnya.'],
+            ['Cek status & tanggapan', 'Pantau apakah laporan masih menunggu, diproses, selesai, atau ditolak.'],
+        ];
+        $fitur = [
+            ['📝', 'Lapor Cepat', 'Cukup isi formulir singkat: judul, kategori, lokasi, deskripsi, dan foto kerusakan (opsional).'],
+            ['🔎', 'Status Jelas', 'Setiap laporan punya status: menunggu, diproses, selesai, atau ditolak.'],
+            ['💬', 'Tanggapan Admin', 'Pihak kampus bisa menuliskan tanggapan, misalnya jadwal pengecekan atau alasan laporan ditolak.'],
+        ];
+    @endphp
+
+    {{-- Hero --}}
     <section class="hero mb-4">
         <div class="row align-items-center g-4">
             <div class="col-lg-7">
@@ -31,108 +44,40 @@
             <div class="col-lg-5">
                 <div class="hero-card">
                     <div class="fw-bold mb-3">Alur pelaporan</div>
-
-                    <div class="d-flex gap-3 mb-3">
-                        <span class="step-number">1</span>
-                        <div>
-                            <div class="fw-semibold">Kirim laporan</div>
-                            <div class="small text-white-50">Isi judul, kategori, lokasi, deskripsi, dan foto bila ada.</div>
+                    @foreach ($langkah as $i => [$judul, $teks])
+                        <div class="d-flex gap-3 {{ $loop->last ? '' : 'mb-3' }}">
+                            <span class="step-number">{{ $i + 1 }}</span>
+                            <div>
+                                <div class="fw-semibold">{{ $judul }}</div>
+                                <div class="small text-white-50">{{ $teks }}</div>
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="d-flex gap-3 mb-3">
-                        <span class="step-number">2</span>
-                        <div>
-                            <div class="fw-semibold">Admin menindaklanjuti</div>
-                            <div class="small text-white-50">Pihak kampus mengecek laporan lalu mengubah statusnya.</div>
-                        </div>
-                    </div>
-
-                    <div class="d-flex gap-3">
-                        <span class="step-number">3</span>
-                        <div>
-                            <div class="fw-semibold">Cek status &amp; tanggapan</div>
-                            <div class="small text-white-50">Pantau apakah laporan masih menunggu, diproses, selesai, atau ditolak.</div>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>
     </section>
 
-    {{-- ================= FITUR ================= --}}
-    <section class="mb-4">
-        <div class="text-center mb-4">
-            <h2 class="h4 fw-bold mb-1">Sederhana, jelas, dan mudah dipantau</h2>
-            <p class="text-muted mb-0">Tidak perlu aplikasi tambahan. Cukup buka website ini.</p>
-        </div>
-
-        <div class="row g-3">
+    {{-- Fitur --}}
+    <section class="row g-3 mb-4">
+        @foreach ($fitur as [$ikon, $judul, $teks])
             <div class="col-md-4">
                 <div class="card h-100">
                     <div class="card-body p-4">
-                        <div class="feature-icon mb-3">📝</div>
-                        <h3 class="h6 fw-bold">Lapor Cepat</h3>
-                        <p class="text-muted small mb-0">
-                            Cukup isi formulir singkat: judul, kategori, lokasi, deskripsi, dan foto kerusakan (opsional).
-                        </p>
+                        <div class="feature-icon mb-3">{{ $ikon }}</div>
+                        <h2 class="h6 fw-bold">{{ $judul }}</h2>
+                        <p class="text-muted small mb-0">{{ $teks }}</p>
                     </div>
                 </div>
             </div>
-
-            <div class="col-md-4">
-                <div class="card h-100">
-                    <div class="card-body p-4">
-                        <div class="feature-icon mb-3">🔎</div>
-                        <h3 class="h6 fw-bold">Status Jelas</h3>
-                        <p class="text-muted small mb-0">
-                            Setiap laporan punya status: menunggu, diproses, selesai, atau ditolak. Kamu bisa mengeceknya kapan saja.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="card h-100">
-                    <div class="card-body p-4">
-                        <div class="feature-icon mb-3">💬</div>
-                        <h3 class="h6 fw-bold">Tanggapan Admin</h3>
-                        <p class="text-muted small mb-0">
-                            Pihak kampus dapat menuliskan tanggapan, misalnya jadwal pengecekan atau alasan laporan ditolak.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @endforeach
     </section>
 
-    {{-- ================= KATEGORI ================= --}}
-    <section class="mb-4">
-        <div class="card">
-            <div class="card-body p-4">
-                <div class="row align-items-center g-3">
-                    <div class="col-lg-4">
-                        <h2 class="h5 fw-bold mb-1">Kategori kerusakan</h2>
-                        <p class="text-muted small mb-0">Pilih kategori yang paling sesuai saat membuat laporan.</p>
-                    </div>
-                    <div class="col-lg-8">
-                        <div class="d-flex flex-wrap gap-2">
-                            @foreach (config('laporan.kategori') as $kategori)
-                                <span class="badge rounded-pill text-bg-light border text-dark px-3 py-2">{{ $kategori }}</span>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    {{-- ================= AJAKAN ================= --}}
+    {{-- Ajakan --}}
     <section class="card">
         <div class="card-body p-4 text-center">
             <h2 class="h5 fw-bold">Menemukan kerusakan fasilitas di kampus?</h2>
             <p class="text-muted mb-3">Sampaikan lewat SILAPOR agar bisa segera ditindaklanjuti oleh pihak kampus.</p>
-
             @auth
                 <a href="{{ route('laporan.create') }}" class="btn btn-primary px-4">Buat Laporan Sekarang</a>
             @else

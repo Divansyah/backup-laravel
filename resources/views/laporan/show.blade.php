@@ -9,9 +9,7 @@
         @if ($laporan->bisaDiubahPelapor())
             <div class="d-flex gap-2">
                 <a href="{{ route('laporan.edit', $laporan) }}" class="btn btn-sm btn-outline-primary">Edit Laporan</a>
-
-                <form action="{{ route('laporan.destroy', $laporan) }}" method="POST"
-                      onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
+                <form action="{{ route('laporan.destroy', $laporan) }}" method="POST" onsubmit="return confirm('Yakin ingin menghapus laporan ini?');">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-sm btn-outline-danger">Hapus</button>
@@ -21,7 +19,7 @@
     </div>
 
     <div class="row g-4">
-        {{-- ================= DETAIL LAPORAN ================= --}}
+        {{-- Detail laporan --}}
         <div class="col-lg-8">
             <div class="card">
                 <div class="card-body p-4">
@@ -30,30 +28,26 @@
                             <div class="text-muted small mb-1">Laporan #{{ $laporan->id }}</div>
                             <h1 class="h4 fw-bold mb-0">{{ $laporan->judul }}</h1>
                         </div>
-                        <span class="badge rounded-pill text-bg-{{ $laporan->statusWarna() }} fs-6">
-                            {{ $laporan->statusLabel() }}
-                        </span>
+                        <span class="badge rounded-pill text-bg-{{ $laporan->statusWarna() }} fs-6">{{ $laporan->statusLabel() }}</span>
                     </div>
 
                     <div class="mb-4" style="white-space: pre-line;">{{ $laporan->deskripsi }}</div>
 
+                    @php
+                        $info = [
+                            'Kategori' => $laporan->kategori,
+                            'Lokasi' => $laporan->lokasi,
+                            'Tanggal Lapor' => $laporan->created_at->translatedFormat('d F Y, H:i').' WITA',
+                            'Terakhir Diperbarui' => $laporan->updated_at->translatedFormat('d F Y, H:i').' WITA',
+                        ];
+                    @endphp
                     <div class="row g-3">
-                        <div class="col-sm-6">
-                            <div class="text-muted small">Kategori</div>
-                            <div class="fw-semibold">{{ $laporan->kategori }}</div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="text-muted small">Lokasi</div>
-                            <div class="fw-semibold">{{ $laporan->lokasi }}</div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="text-muted small">Tanggal Lapor</div>
-                            <div class="fw-semibold">{{ $laporan->created_at->translatedFormat('d F Y, H:i') }} WIB</div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="text-muted small">Terakhir Diperbarui</div>
-                            <div class="fw-semibold">{{ $laporan->updated_at->translatedFormat('d F Y, H:i') }} WIB</div>
-                        </div>
+                        @foreach ($info as $label => $nilai)
+                            <div class="col-sm-6">
+                                <div class="text-muted small">{{ $label }}</div>
+                                <div class="fw-semibold">{{ $nilai }}</div>
+                            </div>
+                        @endforeach
                     </div>
 
                     @if ($laporan->foto)
@@ -68,7 +62,7 @@
             </div>
         </div>
 
-        {{-- ================= SIDEBAR ================= --}}
+        {{-- Sidebar --}}
         <div class="col-lg-4">
             <div class="card mb-4">
                 <div class="card-header">Informasi Pelapor</div>
@@ -87,9 +81,7 @@
                     @if ($laporan->tanggapan)
                         <div style="white-space: pre-line;">{{ $laporan->tanggapan }}</div>
                     @else
-                        <p class="text-muted small mb-0">
-                            Belum ada tanggapan dari admin kampus. Silakan cek halaman ini lagi nanti.
-                        </p>
+                        <p class="text-muted small mb-0">Belum ada tanggapan dari admin kampus. Silakan cek halaman ini lagi nanti.</p>
                     @endif
                 </div>
             </div>

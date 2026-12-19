@@ -11,58 +11,32 @@
         <a href="{{ route('laporan.create') }}" class="btn btn-primary">+ Buat Laporan</a>
     </div>
 
-    {{-- ================= KARTU RINGKASAN ================= --}}
+    {{-- Kartu ringkasan --}}
+    @php
+        $kartu = [
+            ['Total Laporan', $ringkasan['total'], '📋', 'primary'],
+            ['Menunggu', $ringkasan['menunggu'], '⏳', 'warning'],
+            ['Diproses', $ringkasan['diproses'], '🔧', 'info'],
+            ['Selesai', $ringkasan['selesai'], '✅', 'success'],
+        ];
+    @endphp
     <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
-            <div class="card stat-card h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="stat-icon bg-primary-subtle text-primary-emphasis">📋</div>
-                    <div>
-                        <div class="text-muted small">Total Laporan</div>
-                        <div class="stat-number">{{ $ringkasan['total'] }}</div>
+        @foreach ($kartu as [$label, $jumlah, $ikon, $warna])
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card h-100">
+                    <div class="card-body d-flex align-items-center gap-3">
+                        <div class="stat-icon bg-{{ $warna }}-subtle text-{{ $warna }}-emphasis">{{ $ikon }}</div>
+                        <div>
+                            <div class="text-muted small">{{ $label }}</div>
+                            <div class="stat-number">{{ $jumlah }}</div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-            <div class="card stat-card h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="stat-icon bg-warning-subtle text-warning-emphasis">⏳</div>
-                    <div>
-                        <div class="text-muted small">Menunggu</div>
-                        <div class="stat-number">{{ $ringkasan['menunggu'] }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-            <div class="card stat-card h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="stat-icon bg-info-subtle text-info-emphasis">🔧</div>
-                    <div>
-                        <div class="text-muted small">Diproses</div>
-                        <div class="stat-number">{{ $ringkasan['diproses'] }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-6 col-lg-3">
-            <div class="card stat-card h-100">
-                <div class="card-body d-flex align-items-center gap-3">
-                    <div class="stat-icon bg-success-subtle text-success-emphasis">✅</div>
-                    <div>
-                        <div class="text-muted small">Selesai</div>
-                        <div class="stat-number">{{ $ringkasan['selesai'] }}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @endforeach
     </div>
 
-    {{-- ================= DAFTAR LAPORAN ================= --}}
+    {{-- Daftar laporan --}}
     <div class="card">
         <div class="card-body p-0">
             @if ($laporan->isEmpty())
@@ -95,16 +69,11 @@
                                     </td>
                                     <td class="small">{{ $item->kategori }}</td>
                                     <td>
-                                        <span class="badge rounded-pill text-bg-{{ $item->statusWarna() }}">
-                                            {{ $item->statusLabel() }}
-                                        </span>
+                                        <span class="badge rounded-pill text-bg-{{ $item->statusWarna() }}">{{ $item->statusLabel() }}</span>
                                     </td>
-                                    <td class="text-muted small text-nowrap">
-                                        {{ $item->created_at->translatedFormat('d M Y, H:i') }}
-                                    </td>
+                                    <td class="text-muted small text-nowrap">{{ $item->created_at->translatedFormat('d M Y, H:i') }}</td>
                                     <td class="text-end text-nowrap">
                                         <a href="{{ route('laporan.show', $item) }}" class="btn btn-sm btn-outline-primary">Detail</a>
-
                                         @if ($item->bisaDiubahPelapor())
                                             <a href="{{ route('laporan.edit', $item) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
                                         @endif
@@ -116,11 +85,8 @@
                 </div>
             @endif
         </div>
-
         @if ($laporan->hasPages())
-            <div class="card-footer bg-white border-0 pt-0">
-                {{ $laporan->links() }}
-            </div>
+            <div class="card-footer bg-white border-0 pt-0">{{ $laporan->links() }}</div>
         @endif
     </div>
 @endsection
