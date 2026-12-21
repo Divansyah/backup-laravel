@@ -2,38 +2,7 @@
 
 return [
 
-
-
-
-
-
-
-
-
-
-
-
-
     'default' => env('MAIL_MAILER', 'log'),
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     'mailers' => [
 
@@ -55,8 +24,6 @@ return [
 
         'postmark' => [
             'transport' => 'postmark',
-
-
 
 
         ],
@@ -98,17 +65,6 @@ return [
         ],
 
     ],
-
-
-
-
-
-
-
-
-
-
-
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
