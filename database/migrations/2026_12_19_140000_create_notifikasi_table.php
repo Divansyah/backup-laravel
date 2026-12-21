@@ -7,32 +7,18 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration
 {
 
-
-
     public function up(): void
     {
         Schema::create('notifikasi', function (Blueprint $table) {
             $table->id();
-
-
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-
-
             $table->foreignId('laporan_id')->constrained('laporan')->cascadeOnDelete();
-
-
             $table->text('pesan');
-
-
             $table->boolean('dibaca')->default(false);
-
             $table->timestamps();
         });
     }
-
-
-
-
+    
     public function down(): void
     {
         Schema::dropIfExists('notifikasi');
