@@ -9,10 +9,8 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
 
-
     public function run(): void
     {
-
 
         $akunDemo = [
             'admin' => ['Admin Kampus', 'admin@kampus.test', 'admin', 'ADM001'],
