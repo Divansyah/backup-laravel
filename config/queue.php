@@ -1,33 +1,8 @@
 <?php
 
 return [
-
-
-
-
-
-
-
-
-
-
-
-
+    
     'default' => env('QUEUE_CONNECTION', 'database'),
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     'connections' => [
 
@@ -35,6 +10,7 @@ return [
             'driver' => 'sync',
         ],
 
+    
         'database' => [
             'driver' => 'database',
             'connection' => env('DB_QUEUE_CONNECTION'),
@@ -44,6 +20,7 @@ return [
             'after_commit' => false,
         ],
 
+    
         'beanstalkd' => [
             'driver' => 'beanstalkd',
             'host' => env('BEANSTALKD_QUEUE_HOST', 'localhost'),
@@ -52,6 +29,7 @@ return [
             'block_for' => 0,
             'after_commit' => false,
         ],
+    
 
         'sqs' => [
             'driver' => 'sqs',
@@ -64,6 +42,7 @@ return [
             'after_commit' => false,
         ],
 
+    
         'redis' => [
             'driver' => 'redis',
             'connection' => env('REDIS_QUEUE_CONNECTION', 'default'),
@@ -73,14 +52,17 @@ return [
             'after_commit' => false,
         ],
 
+    
         'deferred' => [
             'driver' => 'deferred',
         ],
 
+    
         'background' => [
             'driver' => 'background',
         ],
 
+    
         'failover' => [
             'driver' => 'failover',
             'connections' => [
@@ -91,35 +73,13 @@ return [
 
     ],
 
-
-
-
-
-
-
-
-
-
-
-
+    
     'batching' => [
         'database' => env('DB_CONNECTION', 'sqlite'),
         'table' => 'job_batches',
     ],
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+    
     'failed' => [
         'driver' => env('QUEUE_FAILED_DRIVER', 'database-uuids'),
         'database' => env('DB_CONNECTION', 'sqlite'),
