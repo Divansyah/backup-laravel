@@ -4,7 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-// Aturan validasi form login (dipakai web & API)
+// Aturan untuk memeriksa data saat pengguna login
 class LoginRequest extends FormRequest
 {
     public function rules(): array

@@ -8,49 +8,49 @@ use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable
 {
-    // Supaya pengguna bisa membuat token API (createToken)
+    // Mengaktifkan fitur pembuatan token API
     use HasApiTokens;
 
     protected $fillable = ['name', 'email', 'password', 'role', 'nomor_induk'];
 
     protected $hidden = ['password', 'remember_token'];
 
-    // Password otomatis di-hash
+    // Password otomatis diubah menjadi bentuk aman
     protected $casts = [
         'password' => 'hashed',
     ];
 
-    // Semua laporan yang dibuat pengguna ini
+    // Mengambil semua laporan yang dibuat pengguna
     public function laporan(): HasMany
     {
         return $this->hasMany(Laporan::class);
     }
 
-    // Semua notifikasi yang diterima pengguna ini
+    // Mengambil semua notifikasi milik pengguna
     public function notifikasi(): HasMany
     {
         return $this->hasMany(Notifikasi::class);
     }
 
-    // Apakah pengguna ini admin kampus?
+    // Mengecek apakah pengguna adalah admin kampus
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
     }
 
-    // Nama peran yang enak dibaca, contoh: "Mahasiswa"
+    // Mengambil nama peran pengguna
     public function roleLabel(): string
     {
         return config('laporan.roles.'.$this->role, ucfirst((string) $this->role));
     }
 
-    // Warna badge Bootstrap untuk peran pengguna
+    // Mengambil warna untuk tanda peran pengguna
     public function roleWarna(): string
     {
         return config('laporan.warna_role.'.$this->role, 'secondary');
     }
 
-    // Bentuk data pengguna untuk respons JSON (API)
+    // Menyiapkan data pengguna untuk dikirim melalui API
     public function dataApi(): array
     {
         return [

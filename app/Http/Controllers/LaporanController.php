@@ -9,13 +9,13 @@ use Illuminate\Http\Request;
 
 class LaporanController extends Controller
 {
-    // Menampilkan daftar laporan milik pengguna beserta ringkasan jumlah laporan
+    // Menampilkan semua laporan punya pengguna
     public function index(Request $request)
     {
         // Mengambil data pengguna yang sedang login
         $user = $request->user();
 
-        // Menghitung jumlah laporan berdasarkan masing-masing status
+        // Menghitung jumlah laporan sesuai statusnya
         $ringkasan = [
             'total' => $user->laporan()->count(),
             'menunggu' => $user->laporan()->where('status', 'menunggu')->count(),
@@ -23,10 +23,10 @@ class LaporanController extends Controller
             'selesai' => $user->laporan()->where('status', 'selesai')->count(),
         ];
 
-        // Mengambil laporan terbaru milik pengguna dengan maksimal 8 data per halaman
+        // Mengambil laporan terbaru, 8 laporan setiap halaman
         $laporan = $user->laporan()->latest()->paginate(8);
 
-        // Mengirim data laporan dan ringkasan ke halaman laporan
+        // Mengirim data laporan ke halaman laporan
         return view('laporan.index', compact('laporan', 'ringkasan'));
     }
 
@@ -36,118 +36,118 @@ class LaporanController extends Controller
         return view('laporan.form', ['laporan' => new Laporan]);
     }
 
-    // Menyimpan laporan baru yang dikirim oleh pengguna
+    // Menyimpan laporan baru dari pengguna
     public function store(LaporanRequest $request)
     {
-        // Mengambil data yang sudah lolos validasi
+        // Mengambil data yang sudah diperiksa
         $data = $request->validated();
 
-        // Menambahkan ID pengguna yang sedang login
+        // Mencatat siapa yang membuat laporan
         $data['user_id'] = $request->user()->id;
 
-        // Menetapkan status awal laporan menjadi menunggu
+        // Memberi status awal menunggu
         $data['status'] = 'menunggu';
 
-        // Memeriksa apakah pengguna mengunggah foto laporan
+        // Mengecek apakah ada foto yang ikut dikirim
         if ($request->hasFile('foto')) {
-            // Menyimpan foto ke penyimpanan publik
+            // Menyimpan foto laporan
             $data['foto'] = $request->file('foto')->store('laporan', 'public');
         }
 
-        // Membuat data laporan baru di database
+        // Memasukkan laporan baru ke database
         $laporan = Laporan::create($data);
 
-        // Membuat notifikasi untuk laporan yang baru dikirim
+        // Mengirim notifikasi bahwa ada laporan baru
         Notifikasi::laporanBaru($laporan, $request->user());
 
-        // Mengarahkan pengguna kembali ke halaman laporan dengan pesan berhasil
+        // Kembali ke daftar laporan sambil membawa pesan berhasil
         return redirect()->route('laporan.index')
             ->with('sukses', 'Laporan berhasil dikirim. Kamu bisa memantau statusnya di halaman ini.');
     }
 
-    // Menampilkan detail laporan milik pengguna
+    // Menampilkan isi laporan
     public function show(Request $request, Laporan $laporan)
     {
-        // Memastikan pengguna hanya dapat mengakses laporan miliknya sendiri
+        // Mengecek apakah laporan ini benar punya pengguna yang login
         abort_if(! $laporan->milik($request->user()), 403, 'Kamu tidak boleh mengakses laporan milik orang lain.');
 
-        // Memuat data pengguna yang membuat laporan
+        // Mengambil data orang yang membuat laporan
         $laporan->load('user');
 
-        // Mengirim data laporan ke halaman detail
+        // Menampilkan halaman detail laporan
         return view('laporan.show', compact('laporan'));
     }
 
-    // Menampilkan formulir untuk mengubah laporan
+    // Menampilkan formulir untuk mengedit laporan
     public function edit(Request $request, Laporan $laporan)
     {
-        // Memastikan laporan merupakan milik pengguna yang sedang login
+        // Mengecek apakah laporan ini milik pengguna yang login
         abort_if(! $laporan->milik($request->user()), 403, 'Kamu tidak boleh mengakses laporan milik orang lain.');
 
-        // Memeriksa apakah laporan masih boleh diubah oleh pelapor
+        // Mengecek apakah laporan masih boleh diedit
         if (! $laporan->bisaDiubahPelapor()) {
-            // Mengarahkan kembali ke halaman detail jika laporan tidak dapat diubah
+            // Kalau sudah tidak boleh diedit, kembali ke halaman detail
             return redirect()->route('laporan.show', $laporan)
                 ->with('error', 'Laporan yang sudah ditangani tidak dapat diubah lagi.');
         }
 
-        // Menampilkan formulir dengan data laporan yang akan diedit
+        // Membuka formulir berisi data laporan yang mau diedit
         return view('laporan.form', compact('laporan'));
     }
 
-    // Memperbarui data laporan yang sudah ada
+    // Menyimpan perubahan pada laporan
     public function update(LaporanRequest $request, Laporan $laporan)
     {
-        // Memastikan laporan merupakan milik pengguna yang sedang login
+        // Mengecek apakah laporan ini milik pengguna yang login
         abort_if(! $laporan->milik($request->user()), 403, 'Kamu tidak boleh mengakses laporan milik orang lain.');
 
-        // Memeriksa apakah laporan masih dapat diperbarui
+        // Mengecek apakah laporan masih boleh diubah
         if (! $laporan->bisaDiubahPelapor()) {
-            // Mengarahkan kembali jika laporan sudah tidak dapat diubah
+            // Kalau sudah tidak boleh diubah, kembali ke halaman detail
             return redirect()->route('laporan.show', $laporan)
                 ->with('error', 'Laporan yang sudah ditangani tidak dapat diubah lagi.');
         }
 
-        // Mengambil data terbaru yang sudah lolos validasi
+        // Mengambil data baru yang sudah diperiksa
         $data = $request->validated();
 
-        // Memeriksa apakah pengguna mengunggah foto pengganti
+        // Mengecek apakah ada foto baru yang diunggah
         if ($request->hasFile('foto')) {
-            // Menghapus foto lama dari penyimpanan
+            // Menghapus foto yang lama
             $laporan->hapusFoto();
 
-            // Menyimpan foto baru ke penyimpanan publik
+            // Menyimpan foto yang baru
             $data['foto'] = $request->file('foto')->store('laporan', 'public');
         }
 
-        // Memperbarui data laporan di database
+        // Menyimpan perubahan laporan ke database
         $laporan->update($data);
 
-        // Mengarahkan pengguna ke halaman detail dengan pesan berhasil
+        // Kembali ke halaman detail sambil membawa pesan berhasil
         return redirect()->route('laporan.show', $laporan)
             ->with('sukses', 'Laporan berhasil diperbarui.');
     }
 
-    // Menghapus laporan yang masih dapat diubah oleh pelapor
+    // Menghapus laporan milik pengguna
     public function destroy(Request $request, Laporan $laporan)
     {
-        // Memastikan laporan merupakan milik pengguna yang sedang login
+        // Mengecek apakah laporan ini milik pengguna yang login
         abort_if(! $laporan->milik($request->user()), 403, 'Kamu tidak boleh mengakses laporan milik orang lain.');
 
-        // Memeriksa apakah laporan masih boleh dihapus
+        // Mengecek apakah laporan masih boleh dihapus
         if (! $laporan->bisaDiubahPelapor()) {
-            // Mengarahkan kembali jika laporan sudah tidak dapat dihapus
+            // Kalau sudah tidak boleh dihapus, kembali ke halaman detail
             return redirect()->route('laporan.show', $laporan)
                 ->with('error', 'Laporan yang sudah ditangani tidak dapat dihapus.');
         }
 
-        // Menghapus foto laporan dari penyimpanan
+        // Menghapus foto laporan terlebih dahulu
         $laporan->hapusFoto();
 
         // Menghapus data laporan dari database
         $laporan->delete();
 
-        // Mengarahkan pengguna kembali ke daftar laporan dengan pesan berhasil
+        // Kembali ke daftar laporan sambil membawa pesan berhasil
         return redirect()->route('laporan.index')
             ->with('sukses', 'Laporan berhasil dihapus.');
     }

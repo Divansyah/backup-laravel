@@ -15,10 +15,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Tampilan halaman pagination memakai gaya Bootstrap 5
+        // Menggunakan tampilan pagination Bootstrap 5
         Paginator::useBootstrapFive();
 
-        // Nama bulan dan hari di tanggal menjadi bahasa Indonesia
+        // Mengubah nama hari dan bulan menjadi bahasa Indonesia
         Carbon::setLocale('id');
     }
 }

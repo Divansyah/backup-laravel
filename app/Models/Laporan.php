@@ -10,48 +10,48 @@ use Illuminate\Support\Facades\Storage;
 
 class Laporan extends Model
 {
-    // Nama tabel di database adalah 'laporan' (bukan 'laporans')
+    // Menggunakan tabel laporan di database
     protected $table = 'laporan';
 
     protected $fillable = ['user_id', 'judul', 'kategori', 'lokasi', 'deskripsi', 'foto', 'status', 'tanggapan'];
 
-    // Pengguna yang membuat laporan ini
+    // Mengambil data pengguna yang membuat laporan
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    // Apakah laporan ini milik pengguna tersebut?
+    // Mengecek apakah laporan dibuat oleh pengguna tersebut
     public function milik(User $user): bool
     {
         return $this->user_id === $user->id;
     }
 
-    // Laporan hanya boleh diubah/dihapus pelapor selama statusnya masih menunggu
+    // Mengecek apakah laporan masih bisa diubah oleh pelapor
     public function bisaDiubahPelapor(): bool
     {
         return $this->status === 'menunggu';
     }
 
-    // Label status, contoh: "Menunggu"
+    // Mengambil nama status laporan
     public function statusLabel(): string
     {
         return config('laporan.status.'.$this->status, ucfirst((string) $this->status));
     }
 
-    // Warna badge Bootstrap untuk status, contoh: "warning"
+    // Mengambil warna untuk tanda status laporan
     public function statusWarna(): string
     {
         return config('laporan.warna_status.'.$this->status, 'secondary');
     }
 
-    // URL foto laporan, atau null jika tidak ada foto
+    // Mengambil alamat foto laporan
     public function fotoUrl(): ?string
     {
         return $this->foto ? asset('storage/'.$this->foto) : null;
     }
 
-    // Hapus file foto dari storage (kalau ada)
+    // Menghapus foto laporan dari penyimpanan
     public function hapusFoto(): void
     {
         if ($this->foto && Storage::disk('public')->exists($this->foto)) {
@@ -59,7 +59,7 @@ class Laporan extends Model
         }
     }
 
-    // Filter status & pencarian untuk daftar laporan admin (web & API)
+    // Menyaring laporan berdasarkan status dan pencarian
     public function scopeSaring(Builder $query, Request $request): void
     {
         $status = $request->input('status');
@@ -81,7 +81,7 @@ class Laporan extends Model
         }
     }
 
-    // Bentuk data laporan untuk respons JSON (API)
+    // Menyiapkan data laporan untuk dikirim melalui API
     public function dataApi(bool $denganPelapor = false): array
     {
         $data = [

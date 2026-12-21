@@ -8,11 +8,13 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureUserIsAdmin
 {
-    // Tolak akses jika pengguna yang login bukan admin kampus
+    // Cek apakah pengguna yang login adalah admin kampus
     public function handle(Request $request, Closure $next): Response
     {
+        // Kalau bukan admin, tampilkan pesan tidak punya akses
         abort_unless($request->user()?->isAdmin(), 403, 'Halaman ini hanya bisa diakses oleh Admin Kampus.');
 
+        // Kalau admin, lanjutkan ke halaman berikutnya
         return $next($request);
     }
 }
