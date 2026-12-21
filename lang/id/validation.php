@@ -1,16 +1,6 @@
 <?php
 
 
-
-
-
-
-
-
-
-
-
-
 return [
 
     'required' => ':attribute wajib diisi.',
@@ -30,12 +20,6 @@ return [
     'min' => [
         'string' => ':attribute minimal :min karakter.',
     ],
-
-
-
-
-
-
 
     'attributes' => [
         'name' => 'nama',
