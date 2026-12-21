@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @section('judul', 'Beranda')
 
 @section('konten')
@@ -15,7 +14,6 @@
             ['💬', 'Tanggapan Admin', 'Pihak kampus bisa menuliskan tanggapan, misalnya jadwal pengecekan atau alasan laporan ditolak.'],
         ];
     @endphp
-
 
     <section class="hero mb-4">
         <div class="row align-items-center g-4">

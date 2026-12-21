@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @section('judul', 'Semua Laporan')
 
 @section('konten')
@@ -10,7 +9,6 @@
         </div>
         <a href="{{ route('admin.pengguna.index') }}" class="btn btn-outline-primary">Pengguna Kampus ({{ $ringkasan['pengguna'] }})</a>
     </div>
-
 
     @php
         $kartu = [

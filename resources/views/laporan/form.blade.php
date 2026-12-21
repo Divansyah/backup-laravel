@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @section('judul', $laporan->exists ? 'Edit Laporan' : 'Buat Laporan')
 
 @section('konten')
