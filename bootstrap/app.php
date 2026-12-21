@@ -14,17 +14,17 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Alias middleware 'admin' untuk membatasi halaman khusus admin
+
         $middleware->alias(['admin' => EnsureUserIsAdmin::class]);
 
-        // Tamu diarahkan ke login; pengguna yang sudah login diarahkan sesuai perannya
+
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn (Request $request) => $request->user()?->isAdmin()
             ? route('admin.laporan.index')
             : route('laporan.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        // Semua error di /api/... selalu dikirim sebagai JSON (401, 403, 422, dll)
+
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

@@ -8,7 +8,7 @@
     </div>
 
     <div class="row g-4">
-        {{-- Detail laporan --}}
+
         <div class="col-lg-8">
             <div class="card">
                 <div class="card-body p-4">
@@ -62,7 +62,7 @@
             </div>
         </div>
 
-        {{-- Form status & tanggapan --}}
+
         <div class="col-lg-4">
             <div class="card">
                 <div class="card-header">Perbarui Status Laporan</div>

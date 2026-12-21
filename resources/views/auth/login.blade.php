@@ -46,7 +46,7 @@
             </div>
         </div>
 
-        {{-- Info akun demo, hanya muncul saat aplikasi berjalan di komputer (local) --}}
+
         @if (app()->environment('local'))
             <div class="card">
                 <div class="card-body p-3 small">

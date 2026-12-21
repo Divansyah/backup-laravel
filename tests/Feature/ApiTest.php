@@ -112,7 +112,7 @@ class ApiTest extends TestCase
 
     public function test_endpoint_terlindungi_menolak_tamu_dengan_json_401(): void
     {
-        // Tanpa header Accept pun, /api/... tetap membalas JSON
+
         $this->get('/api/laporan')
             ->assertUnauthorized()
             ->assertJsonPath('message', 'Unauthenticated.');
@@ -131,14 +131,14 @@ class ApiTest extends TestCase
             ->assertJsonFragment(['judul' => 'Lampu ruang kelas A201 mati'])
             ->assertJsonMissing(['judul' => 'AC ruang dosen tidak dingin']);
 
-        // Laporan #1 milik Budi Santoso (mahasiswa)
+
         $this->getJson('/api/laporan/1')
             ->assertOk()
             ->assertJsonPath('data.judul', 'Lampu ruang kelas A201 mati')
             ->assertJsonPath('data.status', 'menunggu')
             ->assertJsonPath('data.status_label', 'Menunggu');
 
-        // Laporan #2 milik staff -> tidak boleh diakses
+
         $this->getJson('/api/laporan/2')
             ->assertForbidden()
             ->assertJsonPath('message', 'Kamu tidak boleh mengakses laporan milik orang lain.');
@@ -184,7 +184,7 @@ class ApiTest extends TestCase
         Storage::fake('public');
         Sanctum::actingAs($this->mahasiswa());
 
-        // Laporan #1 milik Budi, status menunggu
+
         $this->putJson('/api/laporan/1', [
             'judul' => 'Lampu A201 mati total',
             'kategori' => 'Listrik',
@@ -207,7 +207,7 @@ class ApiTest extends TestCase
     {
         Sanctum::actingAs($this->mahasiswa());
 
-        // Laporan #4 milik Budi, status ditolak
+
         $this->putJson('/api/laporan/4', [
             'judul' => 'Coba ubah',
             'kategori' => 'Listrik',
@@ -251,7 +251,7 @@ class ApiTest extends TestCase
 
         $this->assertTrue($notif1->fresh()->dibaca);
 
-        // Tidak boleh membaca notifikasi milik admin
+
         $this->postJson('/api/notifikasi/'.$milikAdmin->id.'/baca')
             ->assertForbidden();
 
@@ -312,7 +312,7 @@ class ApiTest extends TestCase
             'dibaca' => false,
         ]);
 
-        // Simpan lagi tanpa perubahan -> tidak ada notifikasi baru
+
         $this->patchJson('/api/admin/laporan/1', [
             'status' => 'diproses',
             'tanggapan' => 'Teknisi akan mengecek besok pagi.',

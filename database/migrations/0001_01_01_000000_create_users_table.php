@@ -6,9 +6,9 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Buat tabel users untuk menyimpan akun pengguna.
-     */
+
+
+
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
@@ -17,10 +17,10 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('password');
 
-            // Peran pengguna: mahasiswa, staff, karyawan, atau admin
+
             $table->string('role')->default('mahasiswa');
 
-            // NIM / NIP / nomor karyawan (boleh kosong)
+
             $table->string('nomor_induk')->nullable();
 
             $table->rememberToken();
@@ -28,9 +28,9 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Hapus tabel users.
-     */
+
+
+
     public function down(): void
     {
         Schema::dropIfExists('users');

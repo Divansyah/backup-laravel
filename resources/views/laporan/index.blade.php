@@ -11,7 +11,7 @@
         <a href="{{ route('laporan.create') }}" class="btn btn-primary">+ Buat Laporan</a>
     </div>
 
-    {{-- Kartu ringkasan --}}
+
     @php
         $kartu = [
             ['Total Laporan', $ringkasan['total'], '📋', 'primary'],
@@ -36,7 +36,7 @@
         @endforeach
     </div>
 
-    {{-- Daftar laporan --}}
+
     <div class="card">
         <div class="card-body p-0">
             @if ($laporan->isEmpty())

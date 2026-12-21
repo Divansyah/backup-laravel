@@ -49,12 +49,12 @@ class NotifikasiTest extends TestCase
             'dibaca' => false,
         ]);
 
-        // Pelapor sendiri tidak ikut mendapat notifikasi laporan baru
+
         $this->assertDatabaseMissing('notifikasi', [
             'user_id' => $this->mahasiswa()->id,
         ]);
 
-        // Admin melihat pesan notifikasi dan penanda belum dibaca di navbar
+
         $this->actingAs($this->admin())
             ->get(route('admin.laporan.index'))
             ->assertOk()
@@ -126,7 +126,7 @@ class NotifikasiTest extends TestCase
 
     public function test_tidak_ada_notifikasi_kalau_admin_menyimpan_tanpa_perubahan(): void
     {
-        // Laporan #1 berstatus menunggu tanpa tanggapan
+
         $laporan = Laporan::findOrFail(1);
 
         $this->actingAs($this->admin())

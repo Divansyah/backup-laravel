@@ -1,4 +1,4 @@
-{{-- Lonceng notifikasi di navbar (untuk pengguna yang sudah login) --}}
+
 @php
     $daftarNotifikasi = auth()->user()->notifikasi()->latest()->take(10)->get();
     $jumlahBelumDibaca = auth()->user()->notifikasi()->where('dibaca', false)->count();

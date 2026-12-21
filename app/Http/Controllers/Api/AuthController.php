@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // Daftar akun baru (mahasiswa/staff/karyawan) dan langsung dapat token
+
     public function register(RegisterRequest $request)
     {
         $user = User::create($request->validated());
@@ -24,7 +24,7 @@ class AuthController extends Controller
         ], 201);
     }
 
-    // Login dengan email & password, lalu dapatkan token
+
     public function login(LoginRequest $request)
     {
         $data = $request->validated();
@@ -43,13 +43,13 @@ class AuthController extends Controller
         ]);
     }
 
-    // Data pengguna yang sedang login (pemilik token)
+
     public function profil(Request $request)
     {
         return response()->json(['user' => $request->user()->dataApi()]);
     }
 
-    // Logout: hapus token yang sedang dipakai
+
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
