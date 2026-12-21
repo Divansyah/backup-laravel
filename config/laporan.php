@@ -1,9 +1,7 @@
 <?php
 
 
-
 return [
-
 
     'roles' => [
         'mahasiswa' => 'Mahasiswa',
@@ -12,9 +10,7 @@ return [
         'admin' => 'Admin Kampus',
     ],
 
-
     'role_pendaftaran' => ['mahasiswa', 'staff', 'karyawan'],
-
 
     'warna_role' => [
         'admin' => 'dark',
