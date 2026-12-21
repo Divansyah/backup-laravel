@@ -1,15 +1,5 @@
 <?php
 
-/*
-|--------------------------------------------------------------------------
-| Pesan Validasi (Bahasa Indonesia)
-|--------------------------------------------------------------------------
-|
-| File ini membuat pesan error validasi otomatis berbahasa Indonesia.
-| Hanya aturan yang dipakai di aplikasi ini yang ditulis di sini.
-| Contoh: ":attribute wajib diisi."
-|
-*/
 
 return [
 
@@ -26,16 +16,12 @@ return [
         'string' => ':attribute maksimal :max karakter.',
         'file' => ':attribute maksimal :max kilobyte.',
     ],
+    
 
     'min' => [
         'string' => ':attribute minimal :min karakter.',
     ],
-
-    /*
-    |--------------------------------------------------------------------------
-    | Nama Kolom yang Lebih Ramah Dibaca
-    |--------------------------------------------------------------------------
-    */
+    
 
     'attributes' => [
         'name' => 'nama',

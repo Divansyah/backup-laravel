@@ -7,14 +7,14 @@
 
     <title>@yield('judul', 'Beranda') | {{ config('app.name') }}</title>
 
-    {{-- Bootstrap & CSS lokal (tidak butuh internet) --}}
+
     <link rel="stylesheet" href="{{ asset('assets/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
 </head>
 <body>
     @php $pengguna = auth()->user(); @endphp
 
-    {{-- Navbar --}}
+
     <nav class="navbar navbar-expand-lg navbar-kampus shadow-sm sticky-top">
         <div class="container">
             <a class="navbar-brand brand-logo" href="{{ route('home') }}">
@@ -72,10 +72,10 @@
         </div>
     </nav>
 
-    {{-- Konten --}}
+
     <main class="py-4">
         <div class="container">
-            {{-- Pesan sukses / gagal --}}
+
             @foreach (['sukses' => 'success', 'error' => 'danger'] as $kunci => $warna)
                 @if (session($kunci))
                     <div class="alert alert-{{ $warna }} alert-dismissible fade show" role="alert">
@@ -85,7 +85,7 @@
                 @endif
             @endforeach
 
-            {{-- Ringkasan error validasi --}}
+
             @if ($errors->any())
                 <div class="alert alert-danger" role="alert">
                     <strong>Periksa kembali isian kamu:</strong>
@@ -101,7 +101,7 @@
         </div>
     </main>
 
-    {{-- Footer --}}
+
     <footer class="footer-kampus py-3">
         <div class="container text-center small text-muted">
             &copy; {{ date('Y') }} {{ config('app.name') }} &mdash; Sistem Pelaporan Kerusakan Kampus

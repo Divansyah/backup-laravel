@@ -8,12 +8,10 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    // Isi database dengan akun demo dan beberapa contoh laporan.
-    // Jalankan dengan: php artisan db:seed
+
     public function run(): void
     {
-        // 1. Akun demo (password semua akun: "password")
-        // Format: 'kunci' => [nama, email, role, nomor_induk]
+
         $akunDemo = [
             'admin' => ['Admin Kampus', 'admin@kampus.test', 'admin', 'ADM001'],
             'mahasiswa' => ['Budi Santoso', 'mahasiswa@kampus.test', 'mahasiswa', '22100123'],
@@ -30,7 +28,7 @@ class DatabaseSeeder extends Seeder
             );
         }
 
-        // 2. Contoh laporan dengan berbagai status
+
         $contohLaporan = [
             [
                 'user_id' => $users['mahasiswa']->id,

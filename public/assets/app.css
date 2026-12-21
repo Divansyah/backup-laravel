@@ -1,7 +1,7 @@
-/* =========================================================
-   Gaya khusus SILAPOR (melengkapi Bootstrap 5)
-   Silakan ubah warna di :root untuk menyesuaikan tampilan.
-   ========================================================= */
+
+
+
+
 
 :root {
     --kampus-biru-tua: #1e3a8a;
@@ -22,7 +22,7 @@ main {
     flex: 1 0 auto;
 }
 
-/* ---------- Navbar ---------- */
+
 .navbar-kampus {
     background: linear-gradient(120deg, var(--kampus-biru-tua) 0%, var(--kampus-biru) 100%);
 }
@@ -63,7 +63,7 @@ main {
     font-size: 1.05rem;
 }
 
-/* ---------- Kartu & tombol ---------- */
+
 .card {
     border: 0;
     border-radius: 16px;
@@ -111,7 +111,7 @@ main {
     padding: 0.85rem 0.9rem;
 }
 
-/* ---------- Hero (beranda) ---------- */
+
 .hero {
     position: relative;
     overflow: hidden;
@@ -170,7 +170,7 @@ main {
     font-size: 0.85rem;
 }
 
-/* ---------- Statistik dashboard ---------- */
+
 .stat-card .stat-icon {
     width: 46px;
     height: 46px;
@@ -199,7 +199,7 @@ main {
     font-size: 1.5rem;
 }
 
-/* ---------- Halaman login / register ---------- */
+
 .auth-wrapper {
     max-width: 470px;
     margin: 0 auto;
@@ -218,7 +218,7 @@ main {
     font-size: 1.5rem;
 }
 
-/* ---------- Foto laporan ---------- */
+
 .preview-foto {
     max-height: 420px;
     max-width: 100%;
@@ -226,7 +226,7 @@ main {
     background: #f8fafc;
 }
 
-/* ---------- Notifikasi (lonceng di navbar) ---------- */
+
 .notif-menu {
     width: 320px;
     max-width: 90vw;
@@ -274,14 +274,14 @@ main {
     font-size: 0.75rem;
 }
 
-/* ---------- Footer ---------- */
+
 .footer-kampus {
     background: #ffffff;
     border-top: 1px solid #e5e7eb;
     margin-top: 3rem;
 }
 
-/* ---------- Layar kecil ---------- */
+
 @media (max-width: 767.98px) {
     .hero {
         padding: 2rem 1.5rem;

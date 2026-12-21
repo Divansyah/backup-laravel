@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @section('judul', 'Semua Laporan')
 
 @section('konten')
@@ -11,7 +10,6 @@
         <a href="{{ route('admin.pengguna.index') }}" class="btn btn-outline-primary">Pengguna Kampus ({{ $ringkasan['pengguna'] }})</a>
     </div>
 
-    {{-- Kartu ringkasan (bisa diklik untuk memfilter status) --}}
     @php
         $kartu = [
             ['Total Laporan', $ringkasan['total'], '📋', 'primary', null],
@@ -39,7 +37,7 @@
         @endforeach
     </div>
 
-    {{-- Filter & pencarian --}}
+
     <div class="card mb-3">
         <div class="card-body p-4">
             <form action="{{ route('admin.laporan.index') }}" method="GET" class="row g-2 align-items-end">
@@ -65,7 +63,7 @@
         </div>
     </div>
 
-    {{-- Tabel laporan --}}
+
     <div class="card">
         <div class="card-body p-0">
             @if ($laporan->isEmpty())

@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @section('judul', 'Pengguna Kampus')
 
 @section('konten')

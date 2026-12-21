@@ -1,5 +1,4 @@
 @extends('layouts.app')
-
 @section('judul', 'Beranda')
 
 @section('konten')
@@ -16,7 +15,6 @@
         ];
     @endphp
 
-    {{-- Hero --}}
     <section class="hero mb-4">
         <div class="row align-items-center g-4">
             <div class="col-lg-7">
@@ -58,7 +56,7 @@
         </div>
     </section>
 
-    {{-- Fitur --}}
+
     <section class="row g-3 mb-4">
         @foreach ($fitur as [$ikon, $judul, $teks])
             <div class="col-md-4">
@@ -73,7 +71,7 @@
         @endforeach
     </section>
 
-    {{-- Ajakan --}}
+
     <section class="card">
         <div class="card-body p-4 text-center">
             <h2 class="h5 fw-bold">Menemukan kerusakan fasilitas di kampus?</h2>

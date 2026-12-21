@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Notifikasi extends Model
 {
-    // Menggunakan tabel notifikasi di database
+
     protected $table = 'notifikasi';
 
     protected $fillable = ['user_id', 'laporan_id', 'pesan', 'dibaca'];
@@ -16,25 +16,25 @@ class Notifikasi extends Model
         'dibaca' => 'boolean',
     ];
 
-    // Mengambil data pengguna yang menerima notifikasi
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    // Mengambil data laporan yang berhubungan dengan notifikasi
+
     public function laporan(): BelongsTo
     {
         return $this->belongsTo(Laporan::class);
     }
 
-    // Mengecek apakah notifikasi ini milik pengguna tersebut
+
     public function milik(User $user): bool
     {
         return $this->user_id === $user->id;
     }
 
-    // Mengirim notifikasi ke semua admin saat ada laporan baru
+
     public static function laporanBaru(Laporan $laporan, User $pelapor): void
     {
         $daftarAdmin = User::where('role', 'admin')->where('id', '!=', $pelapor->id)->get();
@@ -48,7 +48,7 @@ class Notifikasi extends Model
         }
     }
 
-    // Mengirim notifikasi ke pelapor saat admin mengubah laporan
+
     public static function statusDiubah(Laporan $laporan, User $pengubah): void
     {
         if ($laporan->user_id === $pengubah->id) {
@@ -79,7 +79,7 @@ class Notifikasi extends Model
         ]);
     }
 
-    // Menyiapkan data notifikasi untuk dikirim melalui API
+
     public function dataApi(): array
     {
         return [

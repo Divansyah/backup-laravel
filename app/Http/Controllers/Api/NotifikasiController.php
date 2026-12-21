@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class NotifikasiController extends Controller
 {
-    // Daftar 20 notifikasi terbaru + jumlah yang belum dibaca
+
     public function index(Request $request)
     {
         $user = $request->user();
@@ -20,7 +20,7 @@ class NotifikasiController extends Controller
         ]);
     }
 
-    // Tandai satu notifikasi sudah dibaca (hanya milik sendiri)
+
     public function baca(Request $request, Notifikasi $notifikasi)
     {
         abort_if(! $notifikasi->milik($request->user()), 403, 'Kamu tidak boleh membuka notifikasi milik pengguna lain.');
@@ -34,7 +34,7 @@ class NotifikasiController extends Controller
         ]);
     }
 
-    // Tandai semua notifikasi milik pengguna sebagai sudah dibaca
+
     public function bacaSemua(Request $request)
     {
         $request->user()->notifikasi()->where('dibaca', false)->update(['dibaca' => true]);

@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    // Semua laporan kampus + filter status & pencarian
+
     public function laporan(Request $request)
     {
         $laporan = Laporan::with('user')->latest()
@@ -22,7 +22,7 @@ class AdminController extends Controller
         return response()->json($laporan);
     }
 
-    // Detail satu laporan beserta data pelapornya
+
     public function detailLaporan(Laporan $laporan)
     {
         $laporan->load('user');
@@ -30,7 +30,7 @@ class AdminController extends Controller
         return response()->json(['data' => $laporan->dataApi(true)]);
     }
 
-    // Simpan status & tanggapan, lalu kabari pelapor lewat notifikasi
+
     public function updateStatus(UpdateStatusRequest $request, Laporan $laporan)
     {
         $laporan->update($request->validated());
@@ -43,7 +43,7 @@ class AdminController extends Controller
         ]);
     }
 
-    // Daftar pengguna kampus beserta jumlah laporannya
+
     public function pengguna()
     {
         $pengguna = User::withCount('laporan')->latest()->paginate(10)
