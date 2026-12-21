@@ -16,10 +16,12 @@ return [
         'string' => ':attribute maksimal :max karakter.',
         'file' => ':attribute maksimal :max kilobyte.',
     ],
+    
 
     'min' => [
         'string' => ':attribute minimal :min karakter.',
     ],
+    
 
     'attributes' => [
         'name' => 'nama',
