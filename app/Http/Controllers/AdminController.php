@@ -14,7 +14,6 @@ class AdminController extends Controller
     public function laporan(Request $request)
     {
 
-
         $ringkasan = [
             'total' => Laporan::count(),
             'menunggu' => Laporan::where('status', 'menunggu')->count(),
@@ -23,9 +22,6 @@ class AdminController extends Controller
             'ditolak' => Laporan::where('status', 'ditolak')->count(),
             'pengguna' => User::where('role', '!=', 'admin')->count(),
         ];
-
-
-
 
 
         $laporan = Laporan::with('user')->latest()
