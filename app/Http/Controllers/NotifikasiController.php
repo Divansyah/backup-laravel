@@ -11,7 +11,7 @@ class NotifikasiController extends Controller
     public function buka(Request $request, Notifikasi $notifikasi)
     {
 
-        abort_if(! $notifikasi->milik($request->user()), 403, 'Kamu tidak boleh membuka notifikasi milik pengguna lain.');
+        abort_if(! $notifikasi->milik($request->user()), 403, 'loo nggak boleh buka notifikasi punya pengguna lain.');
 
 
         $notifikasi->update(['dibaca' => true]);
